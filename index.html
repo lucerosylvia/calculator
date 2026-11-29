@@ -1,1 +1,420 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator | Sylvia Lucero</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #dfeee4, #edf3e9, #cbded1);
+        }
+
+        .calculator-container {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 28px;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(39, 67, 47, 0.15);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #243d2e;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #8a978d;
+            margin-top: 5px;
+        }
+
+        .logo {
+            height: 45px;
+            width: 45px;
+            border-radius: 15px;
+            background: #e5f0e7;
+            display: grid;
+            place-items: center;
+            color: #527c5e;
+            font-size: 23px;
+        }
+
+        .display {
+            background: #f2f7f2;
+            border-radius: 22px;
+            padding: 20px;
+            height: 125px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            overflow: hidden;
+            margin-bottom: 22px;
+            border: 1px solid #e8efe8;
+        }
+
+        #history {
+            color: #94a197;
+            font-size: 15px;
+            min-height: 24px;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        #display {
+            color: #243d2e;
+            font-size: 38px;
+            font-weight: 700;
+            max-width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        #display::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 65px;
+            border: none;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(44, 72, 52, 0.10);
+        }
+
+        button:active {
+            transform: scale(0.94);
+        }
+
+        .number {
+            background: #f1f4f1;
+            color: #304437;
+        }
+
+        .number:hover {
+            background: #e7ece7;
+        }
+
+        .function {
+            background: #e2ece4;
+            color: #527c5e;
+        }
+
+        .function:hover {
+            background: #d3e4d7;
+        }
+
+        .operator {
+            background: #dce9df;
+            color: #42664e;
+        }
+
+        .operator:hover {
+            background: #cbded0;
+        }
+
+        .equals {
+            background: #527c5e;
+            color: #fff;
+        }
+
+        .equals:hover {
+            background: #42674d;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 23px;
+            font-size: 12px;
+            color: #9ba89e;
+        }
+
+        .footer span {
+            color: #527c5e;
+        }
+
+        @media (max-width: 420px) {
+            .calculator {
+                padding: 22px;
+            }
+
+            button {
+                height: 58px;
+                border-radius: 15px;
+            }
+
+            #display {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator-container">
+        <div class="calculator">
+
+            <div class="header">
+                <div>
+                    <h1>Calculator</h1>
+                    <p>Simple & easy calculations</p>
+                </div>
+                <div class="logo">✦</div>
+            </div>
+
+            <div class="display">
+                <div id="history"></div>
+                <div id="display">0</div>
+            </div>
+
+            <div class="buttons">
+
+                <button class="function" onclick="clearAll()">AC</button>
+                <button class="function" onclick="deleteLast()">⌫</button>
+                <button class="operator" onclick="percentage()">%</button>
+                <button class="operator" onclick="appendOperator('/')">÷</button>
+
+                <button class="number" onclick="appendNumber('7')">7</button>
+                <button class="number" onclick="appendNumber('8')">8</button>
+                <button class="number" onclick="appendNumber('9')">9</button>
+                <button class="operator" onclick="appendOperator('*')">×</button>
+
+                <button class="number" onclick="appendNumber('4')">4</button>
+                <button class="number" onclick="appendNumber('5')">5</button>
+                <button class="number" onclick="appendNumber('6')">6</button>
+                <button class="operator" onclick="appendOperator('-')">−</button>
+
+                <button class="number" onclick="appendNumber('1')">1</button>
+                <button class="number" onclick="appendNumber('2')">2</button>
+                <button class="number" onclick="appendNumber('3')">3</button>
+                <button class="operator" onclick="appendOperator('+')">+</button>
+
+                <button class="number zero" onclick="appendNumber('0')">0</button>
+                <button class="number" onclick="appendNumber('.')">.</button>
+                <button class="equals" onclick="calculate()">=</button>
+
+            </div>
+
+            <div class="footer">
+                Designed with <span>♥</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById("display");
+        const history = document.getElementById("history");
+
+        let currentInput = "0";
+        let firstOperand = null;
+        let selectedOperator = null;
+        let resetInput = false;
+
+        function updateDisplay() {
+            display.textContent = currentInput;
+
+            if (firstOperand !== null && selectedOperator !== null) {
+                let symbol = selectedOperator;
+
+                if (symbol === "*") symbol = "×";
+                if (symbol === "/") symbol = "÷";
+                if (symbol === "-") symbol = "−";
+
+                history.textContent = firstOperand + " " + symbol;
+            } else {
+                history.textContent = "";
+            }
+        }
+
+        function appendNumber(number) {
+            if (currentInput === "Error") clearAll();
+
+            if (resetInput) {
+                currentInput = number === "." ? "0." : number;
+                resetInput = false;
+                updateDisplay();
+                return;
+            }
+
+            if (number === "." && currentInput.includes(".")) return;
+
+            if (currentInput === "0" && number !== ".") {
+                currentInput = number;
+            } else {
+                currentInput += number;
+            }
+
+            updateDisplay();
+        }
+
+        function appendOperator(operator) {
+            if (currentInput === "Error") return;
+
+            if (selectedOperator && !resetInput) {
+                calculate();
+            }
+
+            firstOperand = parseFloat(currentInput);
+            selectedOperator = operator;
+            resetInput = true;
+
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (selectedOperator === null || firstOperand === null) return;
+
+            const secondOperand = parseFloat(currentInput);
+            let result;
+
+            switch (selectedOperator) {
+                case "+":
+                    result = firstOperand + secondOperand;
+                    break;
+
+                case "-":
+                    result = firstOperand - secondOperand;
+                    break;
+
+                case "*":
+                    result = firstOperand * secondOperand;
+                    break;
+
+                case "/":
+                    if (secondOperand === 0) {
+                        currentInput = "Error";
+                        firstOperand = null;
+                        selectedOperator = null;
+                        resetInput = true;
+                        updateDisplay();
+                        return;
+                    }
+                    result = firstOperand / secondOperand;
+                    break;
+            }
+
+            if (!Number.isFinite(result)) {
+                currentInput = "Error";
+            } else {
+                currentInput = String(Number(result.toPrecision(12)));
+            }
+
+            firstOperand = null;
+            selectedOperator = null;
+            resetInput = true;
+
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentInput = "0";
+            firstOperand = null;
+            selectedOperator = null;
+            resetInput = false;
+
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentInput === "Error" || resetInput) {
+                currentInput = "0";
+                resetInput = false;
+            } else if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = "0";
+            }
+
+            updateDisplay();
+        }
+
+        function percentage() {
+            if (currentInput === "Error") return;
+
+            currentInput = String(parseFloat(currentInput) / 100);
+            resetInput = true;
+            updateDisplay();
+        }
+
+        // Keyboard support
+        document.addEventListener("keydown", function(event) {
+            if (/^[0-9.]$/.test(event.key)) {
+                appendNumber(event.key);
+            }
+
+            if (["+", "-", "*", "/"].includes(event.key)) {
+                appendOperator(event.key);
+            }
+
+            if (event.key === "Enter" || event.key === "=") {
+                event.preventDefault();
+                calculate();
+            }
+
+            if (event.key === "Backspace") {
+                deleteLast();
+            }
+
+            if (event.key === "Escape") {
+                clearAll();
+            }
+
+            if (event.key === "%") {
+                percentage();
+            }
+        });
+
+        updateDisplay();
+    </script>
+
+</body>
+</html>
+
